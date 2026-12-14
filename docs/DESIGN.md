@@ -7,7 +7,7 @@ standards-compliant lower levels of detail (LOD2 needs LOD3 as its source;
 LOD1 and LOD0 work from either) for every building and building part, without
 altering the existing source geometry. LOD2 is the realistic default input:
 real-world CityGML is overwhelmingly LOD2, not LOD3, see [Which LOD is my
-data?](../README.md#which-lod-is-my-data) in the README.
+data?](METHODOLOGY.md#which-lod-is-my-data) in the methodology.
 
 ## Scope
 
@@ -278,7 +278,7 @@ dropped pieces is reported, never silent.
 `Building` in the source data actually represents several real structures
 merged into a single feature *sharing one connected footprint* (see the
 honest note in
-[README.md](../README.md#lod1-how-the-block-height-is-chosen)), no single
+[METHODOLOGY.md](METHODOLOGY.md#lod1-how-the-block-height-is-chosen)), no single
 height, eave, ridge, or average, is a correct answer, because the guide's
 height model assumes one coherent roof to begin with. Nothing in the geometry
 distinguishes that from a genuinely simple building, so CitySmith does not
