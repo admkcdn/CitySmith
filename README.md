@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/citysmith_icon.png" alt="CitySmith logo: a small city model standing on a blacksmith's anvil" width="140">
+</p>
+
 # CitySmith
 
 A blacksmith for CityGML. CitySmith is a command line toolkit for 3D city
@@ -23,15 +27,48 @@ CityDoctor2 bridge.
 
 ## Example output
 
+### lod
+
 The same real building (`tests/lod/CS1_lod3.gml`, a CityGRID-style export with a
 Building and a BuildingPart) derived from LOD3 down to LOD0 with `citysmith lod`:
 
-<img src="https://raw.githubusercontent.com/banecronotse/CitySmith/main/docs/images/cs1_example.png" alt="LOD3 source model with windows and roof detail, next to the derived LOD2 shell with windows removed, the derived LOD1 block model, and the derived LOD0 flattened footprint" width="100%">
+<img src="docs/images/capability_lod.png" alt="LOD3 source model with windows and roof detail, next to the derived LOD2 shell with windows removed, the derived LOD1 block model, and the derived LOD0 flattened footprint" width="100%">
 
 Every file shown is in `tests/`, reproducible with
 `citysmith lod tests/lod/CS1_lod3.gml --levels 0,1,2`. This building is a real
 export from CityGRID®, UVM Systems GmbH's software (see
 [Which export style is my data?](#which-export-style-is-my-data) below).
+
+### semantics
+
+A building from a real LOD3 delivery, where balconies and chimneys arrived as
+unlabelled `BuildingInstallation` geometry. After `citysmith semantics` each
+one carries a `function` code (1000 balcony, 1030 chimney), a `type`
+attribute and a readable `gml:id`:
+
+<img src="docs/images/capability_semantics.png" alt="The same building before and after citysmith semantics: before, balcony and chimney are plain grey geometry; after, the balcony is classified green and the chimney purple" width="100%">
+
+What changes in the file, shown on the test fixture `tests/semantics/CS1_lod3.gml`:
+
+<img src="docs/images/capability_semantics_xml.png" alt="XML of a BuildingInstallation before and after: ids, a type attribute, the function code and an lod3Geometry aggregate are added" width="100%">
+
+### crop and merge
+
+32 buildings from the official Hamburg LOD3 data (tile 6424), split into two
+files with `citysmith crop`, joined again with `citysmith merge`, then cut down
+to one block with `citysmith crop --ids-file`:
+
+<img src="docs/images/capability_crop_merge.png" alt="Two delivery files in blue and orange, the merged model, and an 11-building block cropped out of it" width="100%">
+
+### validate
+
+The same 32 Hamburg buildings checked with `citysmith validate`: the schema
+check passes, and CityDoctor2 reports per building what it found:
+
+<img src="docs/images/capability_validate.png" alt="The Hamburg buildings coloured by validation result: green for no findings, amber for the semantic rule SE_BS_UNFRAGMENTED only, red for geometry errors, next to the console output" width="100%">
+
+Hamburg data: Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und
+Vermessung (LGV), licence [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0).
 
 ## Why
 
