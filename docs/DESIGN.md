@@ -492,6 +492,13 @@ annotations. So the bridge is validate-and-report, not auto-heal.
 - **Geometric healing**: an optional pass to make LOD2 itself watertight
   (T-junction resolution, soffit closing), rather than relying on LOD1 as the
   only guaranteed-closed output.
+- **Backlog: more closed LOD2 from LOD3.** Measured in December 2026, the LOD2
+  that `lod` derives is closed for only 72 of 621 buildings of a real LOD3
+  delivery and 9 of 32 Hamburg buildings; a likely cause is walls
+  that the LOD3 source cuts around openings and installations. An external
+  healer recovered only a small share of these (see
+  [Geometric healing](RELATED_WORK.md#geometric-healing) in the related
+  work), so the larger gain is in the derivation itself.
 - **LOD1 guard for fragmented ground surfaces**: a real LOD3 building with
   110,096 thin, non-coplanar ground strips currently gets one prism per
   strip, because the footprint union refuses and the fallback keeps every

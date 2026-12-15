@@ -55,6 +55,42 @@ and it targets LoD3 content (identifiers, function codes and type attributes
 for building installations, aggregated LoD3 geometry) rather than energy data.
 The two tools solve different problems and do not overlap in what they add.
 
+## Geometric healing
+
+### CityGmlHealer
+
+Repository: [dd-bim/CityGmlHealer](https://github.com/dd-bim/CityGmlHealer)
+(HTW Dresden), MIT license, C# on .NET 10, Windows only, pre-release
+versions 0.4.x (December 2026).
+
+- Repairs LoD2 building shells into closed, consistently oriented, planar
+  solids: point deduplication, plane fitting, stitching, hole closing and
+  merging of coplanar faces, with a final solid check. The input is left
+  untouched; a `*_healed.gml` file and an SQLite database with structured
+  failure reasons are written next to it, and buildings it cannot repair are
+  reported instead of forced.
+- Reads only `WallSurface`, `RoofSurface` and `GroundSurface`. Openings,
+  building installations and LoD3 geometry are outside its scope.
+
+A test run of version 0.4.1 on CitySmith data (December 2026, the tool's
+recommended tolerances, results checked with CityDoctor2 3.18.3):
+
+| Input | Buildings with geometry errors, before | after | fixed | made worse |
+|---|---|---|---|---|
+| Hamburg LoD2 derived by `citysmith lod` (32 buildings) | 23 | 18 | 5 | 0 |
+| A real LoD3 delivery, LoD2 derived by `citysmith lod` (621 buildings) | 576 | 519 | 57 | 13 |
+| The Hamburg LoD3 file itself (32 buildings) | 8 | 30 | 0 | 22 |
+
+On LoD2 it is a fast (seconds for 621 buildings) and careful complement:
+on the Hamburg LoD2 it fixed some buildings and broke none. It is not
+meant for LoD3 input: there it rewrites the repaired surfaces as LoD2 next to
+a now incomplete `lod3Solid`. In two of the three runs (the LoD3 file and
+the 621 buildings) its output also gained CityGML 2.0 schema errors, from
+the position of the `lod2Solid` it writes; the Hamburg LoD2 output stayed
+schema valid. CitySmith therefore does not call it; for
+LoD2 data the workflow `citysmith validate`, CityGmlHealer, `citysmith
+validate` again works and shows the effect.
+
 ## Image based LoD3 reconstruction
 
 Tang, Li, Liang, Wysocki, Biljecki, Holst and Jutzi, *Texture2LoD3: Enabling
