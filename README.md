@@ -271,6 +271,20 @@ How each command works on the data is described step by step in
 - [Validation: XML schema check](https://github.com/banecronotse/CitySmith/blob/main/docs/METHODOLOGY.md#validation-xml-schema-check)
 - [Validation: bridging to CityDoctor2](https://github.com/banecronotse/CitySmith/blob/main/docs/METHODOLOGY.md#validation-bridging-to-citydoctor2)
 
+## Funding
+
+CitySmith was developed within
+[CIRC-BOOST](https://circboostproject.eu/) (Boosting the uptake of circular
+integrated solutions in construction value chains), a Horizon Europe
+project, grant agreement No
+[101082068](https://cordis.europa.eu/project/id/101082068).
+
+<img src="https://raw.githubusercontent.com/banecronotse/CitySmith/main/docs/images/eu_cofunded.png" alt="EU emblem with the statement: Co-funded by the European Union" height="60">
+
+Co-funded by the European Union. Views and opinions expressed are however
+those of the author(s) only and do not necessarily reflect those of the
+European Union or the granting authority. Neither the European Union nor the
+granting authority can be held responsible for them.
 
 ## License
 
